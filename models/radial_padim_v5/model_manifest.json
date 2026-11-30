@@ -1,0 +1,43 @@
+{
+  "name": "radial_padim_v5",
+  "algorithm": "radial PaDiM (one Gaussian per ring/sector around the ball centre)",
+  "created_at": "2026-11-30T08:14:42+00:00",
+  "trained_from_scratch": true,
+  "backbone": "../backbone/resnet18_l123_f100.onnx",
+  "backbone_info": "resnet18_a1_0-d63eafa0.pth",
+  "stats_file": "padim_stats.npz",
+  "stats_sha256": "eb24372363b7dbaabed3c9bcd62e59ad508cc3e0204279e4fd95b85fe536efbb",
+  "input_size": 224,
+  "crop_pad": 1.15,
+  "mask_frac": 0.8,
+  "colour_norm": true,
+  "rings": 6,
+  "sectors": 1,
+  "augmentation": {
+    "rotations": 12,
+    "flip": true
+  },
+  "covariance_eps": 0.01,
+  "training_data": {
+    "good_images": 19,
+    "good_groups": 19,
+    "source_note": "phone photos (Galaxy S23 FE), hand-held, varied backgrounds - NOT the rig camera",
+    "camera_settings": null
+  },
+  "threshold": 28.4415,
+  "threshold_method": "max of 19 leave-one-group-out held-out good scores x 1.1",
+  "heldout_good_scores": {
+    "min": 13.7234,
+    "median": 15.7354,
+    "max": 25.8559,
+    "n": 19
+  },
+  "training_image_scores_for_reference_only": {
+    "max": 19.9325
+  },
+  "decision": {
+    "min_frames_over_threshold": 2,
+    "severe_factor": 1.5,
+    "rule": "REWORK if >=2 pictures over threshold, or 1 picture >= 1.5 x threshold, or any picture without a ball, or pictures missing"
+  }
+}

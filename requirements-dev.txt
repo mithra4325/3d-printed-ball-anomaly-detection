@@ -1,0 +1,7 @@
+# Only needed on a PC to RE-EXPORT the ResNet18 backbone (tools/export_backbone.py).
+# The Pi does not need torch: models/backbone/*.onnx is already in the repository.
+-r requirements-pi.txt
+torch>=2.3
+torchvision>=0.18
+onnx>=1.16
+pytest

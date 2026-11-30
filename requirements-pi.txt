@@ -1,0 +1,7 @@
+# Raspberry Pi 5 (Raspberry Pi OS / Debian trixie, Python 3.11+).
+# picamera2, libcamera, PyQt5 and pyserial come from apt (see setup_pi.sh), not pip.
+numpy>=1.26
+opencv-python-headless>=4.8
+onnxruntime>=1.18
+pillow>=10
+matplotlib>=3.8      # evaluation plots only

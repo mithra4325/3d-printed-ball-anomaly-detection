@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+
+# captured scans and per-batch records stay on the rig (back them up separately)
+runs/
+reports/batches/
+
+# raw training photos are large; the prepared crops in data/prepared/ are committed instead
+data/raw/
+
+# torch weights are only needed to re-export the backbone
+*.pth
+*.pt
+*.ckpt
+*.mp4
