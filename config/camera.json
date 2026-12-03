@@ -1,0 +1,14 @@
+{
+  "crop": 0.1851,
+  "cx": 0.5047,
+  "cy": 0.5679,
+  "mode": "full",
+  "max_size": 800,
+  "max_exposure_us": 2500,
+  "target_brightness": 125,
+  "ball_fill": 0.75,
+  "ball_radius_frac": 0.3891,
+  "locked": {},
+  "calibrated_at": "2026-12-03T11:54:30",
+  "saved_at": "2026-12-03T11:54:30"
+}

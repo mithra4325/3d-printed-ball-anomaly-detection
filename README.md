@@ -13,53 +13,51 @@ takes a picture every 20° (38 per ball), and decides **OK** or **REWORK**.
 > It demonstrates the method; it will **not** be reliable on the rig until it is retrained on
 > rig scans ([Retraining on rig pictures](#retraining-on-rig-pictures), about one hour of capture).
 
-![Operator screen](reports/dashboard_operator.png)
+![Live Dashboard](docs/01_dashboard_ready.png)
 
 ## Contents
 
 ```
-poc_spin_live.py          entry point: calibrate / test / scan / dashboard
-capture/rig.py            Arduino rotor, Pi camera (focus + exposure on the ball, locked), scans, flicker test
-dashboard/inspection_gui.py   operator + engineering dashboard (PyQt5)
-thangaball/               inspection library
-  ballprep.py             find the ball, crop it (fixed scale, centred), colour-normalise, ring/mask geometry
-  features.py             ResNet18 layer1-3 features on ONNX Runtime
-  radial_padim.py         radial PaDiM: one Gaussian per ring around the ball centre
-  detector.py             frame score, ball verdict, suspected defect type
-  config.py               rig camera config (config/camera.json)
-training/
-  prepare_dataset.py      raw pictures -> centred crops + quality checks (good / defect never mixed)
-  train.py                train from scratch, leave-one-out threshold
-  evaluate.py             honest evaluation + heatmaps + threshold trade-off
-  set_threshold.py        change the threshold (logged in the manifest)
-models/
-  backbone/               ResNet18 feature extractor (ONNX, 11 MB) + its info
-  radial_padim_v5/        trained model: model_manifest.json, padim_stats.npz, held-out scores
-data/                     index.csv, data_quality.csv, prepared/{good,defect}/*.png (centred crops)
-reports/                  EVALUATION.md, REPORT_v5.md, heatmaps, histogram, dashboard screenshots
-tools/                    export_backbone.py (PC only), benchmark.py
-tests/test_smoke.py       quick checks
-legacy/v4/                the previous code and documents, for reference only (not used)
+dashboard/                  live PyQt5 inspection dashboard + rig entrypoint
+  poc_spin_live.py          entry point: calibrate / test / scan / dashboard
+  inspection_gui.py         Live Inspection & Frames / Setup GUI (Fast, Stop-and-shoot, Max precision)
+capture/
+  rig.py                    Arduino rotor, Pi camera (auto/per-frame framing, focus & exposure), flicker test
+config/                     calibrated rig framing (camera.json) and calibration snapshots
+model/                      complete anomaly detection model: code, data, weights & evaluation
+  thangaball/               preprocessing, ONNX ResNet18 features, Radial PaDiM, BallInspector
+  training/                 prepare_dataset.py, train.py, evaluate.py, set_threshold.py
+  tools/                    export_backbone.py (PC), benchmark.py
+  backbone/                 ResNet18 feature extractor (ONNX, 11 MB) + metadata JSON
+  radial_padim_v5/          trained model: model_manifest.json, padim_stats.npz, held-out scores
+  data/                     index.csv, data_quality.csv, prepared/{good,defect}/*.png
+  evaluation/               EVALUATION.md, REPORT_v5.md, heatmaps, histogram, metrics JSON/CSV
+working_demo/               upload working demo photos/ and videos/ here
+docs/                       screenshots, calibration visuals, and demo recordings
+reports/batches/            per-batch inspection CSV logs (ignored in git)
+tests/test_smoke.py         automated smoke checks
+legacy/v4/                  archived v4 reference code and docs
 ```
 
 ## Setup on the Pi
 
 ```bash
-git clone https://github.com/Night07Owl/thangaball.git && cd thangaball
+git clone https://github.com/mithra4325/3d-printed-ball-anomaly-detection.git
+cd 3d-printed-ball-anomaly-detection
 bash setup_pi.sh                      # apt packages + .venv + check
 source .venv/bin/activate
 python3 tests/test_smoke.py           # 4 x ok
 ```
 
 No torch, no Anomalib and no internet are needed on the Pi: the feature extractor is the ONNX file
-in `models/backbone/`.
+in `model/backbone/`.
 
 ## First time on the rig (or after the camera moves)
 
 ```bash
-python3 poc_spin_live.py --calibrate      # place a GOOD ball; writes config/camera.json
-python3 poc_spin_live.py --flicker-test   # still ball, 100 frames: must say STABLE
-python3 poc_spin_live.py --test           # one picture -> runs/test.jpg with focus / brightness
+python3 dashboard/poc_spin_live.py --calibrate      # place a GOOD ball; writes config/camera.json
+python3 dashboard/poc_spin_live.py --flicker-test   # still ball, 100 frames: must say STABLE
+python3 dashboard/poc_spin_live.py --test           # one picture -> runs/test.jpg with focus / brightness
 ```
 
 * **Calibrate** takes a wide picture, finds the ball and sets the sensor crop so the ball is
@@ -74,7 +72,7 @@ python3 poc_spin_live.py --test           # one picture -> runs/test.jpg with fo
 ## Daily use: the dashboard
 
 ```bash
-python3 poc_spin_live.py                  # opens the dashboard when a display is attached
+python3 dashboard/poc_spin_live.py        # opens the dashboard when a display is attached
 ```
 
 **Operator tab** shows only what the client asked for:
@@ -135,7 +133,7 @@ always REWORK.
 
 ## Results of the shipped model
 
-Full details are in [`reports/EVALUATION.md`](reports/EVALUATION.md) and [`reports/REPORT_v5.md`](reports/REPORT_v5.md).
+Full details are in [`model/evaluation/EVALUATION.md`](model/evaluation/EVALUATION.md) and [`model/evaluation/REPORT_v5.md`](model/evaluation/REPORT_v5.md).
 
 | Threshold | Defects caught | Good balls flagged |
 |---:|---:|---:|
@@ -144,9 +142,9 @@ Full details are in [`reports/EVALUATION.md`](reports/EVALUATION.md) and [`repor
 | 19.04 | 11 / 11 | 5 / 19 |
 
 The client chooses the operating point: the cost of a missed defect against the cost of re-checking
-a good ball. To change it, run `python3 training/set_threshold.py 24.07 --why "..."`.
+a good ball. To change it, run `python3 model/training/set_threshold.py 24.07 --why "..."`.
 
-![Defect heatmaps](reports/defect_heatmaps.jpg)
+![Defect heatmaps](model/evaluation/defect_heatmaps.jpg)
 
 ## Retraining on rig pictures
 
@@ -155,21 +153,21 @@ will judge.
 
 ```bash
 # 1. after --calibrate and a STABLE flicker test, capture scans (one folder each)
-python3 poc_spin_live.py --scan --label good_A_1      # repeat: >= 3 good balls x 3-5 scans,
-                                                      # re-seat the ball in a new orientation each time
-python3 poc_spin_live.py --scan --label defect_R8     # each defect ball x 2 scans
+python3 dashboard/poc_spin_live.py --scan --label good_A_1      # repeat: >= 3 good balls x 3-5 scans,
+                                                                # re-seat the ball in a new orientation each time
+python3 dashboard/poc_spin_live.py --scan --label defect_R8     # each defect ball x 2 scans
 
 # 2. prepare (folders are read non-recursively; each scan stays together)
-python3 training/prepare_dataset.py \
+python3 model/training/prepare_dataset.py \
     --good   runs/20261201_1010* runs/20261201_1011* ... \
     --defect runs/20261201_1030* ...
-#    -> check reports/dataset_sheet.jpg and data/data_quality.csv
+#    -> check model/evaluation/dataset_sheet.jpg and model/data/data_quality.csv
 
 # 3. train from scratch (sectors: the rig light always comes from the same side)
-python3 training/train.py --sectors 4 --source-note "rig, Arducam IMX708, calibrated 2026-12-01"
+python3 model/training/train.py --sectors 4 --source-note "rig, Arducam IMX708, calibrated 2026-12-01"
 
-# 4. evaluate and LOOK at reports/defect_heatmaps.jpg: the magenta circle must sit on the defect
-python3 training/evaluate.py
+# 4. evaluate and LOOK at model/evaluation/defect_heatmaps.jpg: the magenta circle must sit on the defect
+python3 model/training/evaluate.py
 ```
 
 Aim for 300 or more good pictures (about 8 scans). The manifest records the rig camera settings of
@@ -191,6 +189,6 @@ stop-and-shoot, `!` abort) was not in the project zip, so it is not in this repo
 * **PoC sensitivity.** It is shown on printed Ø16 mm balls with 0.4 mm and larger defects, not on
   30 µm defects on Ø1.5–3 mm gold.
 * **Speed.** About 190 ms per picture on a 2-core PC, roughly 7 s per ball. Measure on the Pi with
-  `python3 tools/benchmark.py runs/<scan>`.
+  `python3 model/tools/benchmark.py runs/<scan>`.
 * **Defect type is a rough shape-based guess.** Labelling defects would allow a real classifier
   later.

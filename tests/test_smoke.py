@@ -6,14 +6,16 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+for _p in (ROOT, ROOT / "model"):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from thangaball import ballprep  # noqa: E402
 from thangaball.detector import BallInspector  # noqa: E402
 
 
 def _first(cls):
-    return sorted((ROOT / "data" / "prepared" / cls).glob("*.png"))[0]
+    return sorted((ROOT / "model" / "data" / "prepared" / cls).glob("*.png"))[0]
 
 
 def test_find_ball_on_prepared_crop():

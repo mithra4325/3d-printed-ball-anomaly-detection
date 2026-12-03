@@ -6,13 +6,12 @@ __pycache__/
 
 # captured scans and per-batch records stay on the rig (back them up separately)
 runs/
-reports/batches/
+reports/batches/*.csv
 
-# raw training photos are large; the prepared crops in data/prepared/ are committed instead
-data/raw/
+# raw training photos are large; the prepared crops in model/data/prepared/ are committed instead
+model/data/raw/
 
 # torch weights are only needed to re-export the backbone
 *.pth
 *.pt
 *.ckpt
-*.mp4

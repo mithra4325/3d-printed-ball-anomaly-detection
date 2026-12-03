@@ -13,7 +13,7 @@ python3 -m venv --system-site-packages .venv
 .venv/bin/python -m pip install -r requirements-pi.txt
 
 echo "Checking..."
-.venv/bin/python - <<'EOF'
+PYTHONPATH="$PWD:$PWD/model" .venv/bin/python - <<'EOF'
 import cv2, numpy, onnxruntime, PIL
 from thangaball.detector import BallInspector
 i = BallInspector()
@@ -21,4 +21,4 @@ print("ENV READY  opencv", cv2.__version__, "| onnxruntime", onnxruntime.__versi
       "| model", i.manifest["name"], "threshold", i.threshold)
 EOF
 echo
-echo "Next:  .venv/bin/python poc_spin_live.py --calibrate"
+echo "Next:  .venv/bin/python dashboard/poc_spin_live.py --calibrate"

@@ -1,0 +1,31 @@
+name,class,score,threshold,verdict,correct,suspected,hot_x,hot_y,scored_by
+Good_ball__1057dbd2-56b7-4458-8b37-70c4856d98a3,good,15.736,28.442,OK,1,,133,51,held-out model
+Good_ball__20261125_132016,good,13.917,28.442,OK,1,,48,138,held-out model
+Good_ball__20261125_132021,good,14.413,28.442,OK,1,,44,133,held-out model
+Good_ball__20261127_160129,good,17.544,28.442,OK,1,,99,171,held-out model
+Good_ball__20261127_160140,good,15.309,28.442,OK,1,,167,115,held-out model
+Good_ball__20261127_160155,good,19.13,28.442,OK,1,,105,171,held-out model
+Good_ball__20261127_160202,good,23.835,28.442,OK,1,,143,119,held-out model
+Good_ball__20261127_160303,good,14.405,28.442,OK,1,,149,91,held-out model
+Good_ball__20261127_160640,good,13.819,28.442,OK,1,,61,134,held-out model
+Good_ball__20261127_160643,good,14.534,28.442,OK,1,,167,86,held-out model
+Good_ball__20261127_160758,good,25.856,28.442,OK,1,,146,163,held-out model
+Good_ball__20261127_160834,good,16.656,28.442,OK,1,,119,153,held-out model
+Good_ball__20261127_160837,good,14.02,28.442,OK,1,,116,105,held-out model
+Good_ball__20261127_161009,good,25.017,28.442,OK,1,,73,166,held-out model
+Good_ball__20261127_161021,good,17.82,28.442,OK,1,,117,88,held-out model
+Good_ball__9b957977-e8e5-4ed5-9a24-b93aa1fe29a4,good,18.95,28.442,OK,1,,171,117,held-out model
+Good_ball__a0ff0dc3-c7c6-4012-9d3b-7a859c35df6e,good,15.601,28.442,OK,1,,151,155,held-out model
+Good_ball__a355a9ad-0304-4e70-80f6-544f8544528a,good,22.087,28.442,OK,1,,61,138,held-out model
+Good_ball__fe595216-d987-440b-962b-72836eec24a9,good,13.723,28.442,OK,1,,81,108,held-out model
+Defect__20261125_131658,defect,31.334,28.442,DEFECT,1,dent / flat / other,108,106,final model
+Defect__20261125_131916,defect,20.903,28.442,OK,0,,123,67,final model
+Defect__20261125_131929,defect,35.456,28.442,DEFECT,1,dent / flat / other,117,92,final model
+Defect__20261125_131949,defect,23.471,28.442,OK,0,,147,131,final model
+Defect__20261127_160718,defect,27.901,28.442,OK,0,,119,85,final model
+Defect__20261127_161038,defect,30.283,28.442,DEFECT,1,pit / hole,54,119,final model
+Defect__20261127_161046,defect,24.443,28.442,OK,0,,149,76,final model
+Defect__20261127_161052,defect,22.181,28.442,OK,0,,171,91,final model
+Defect__20261127_161107,defect,25.149,28.442,OK,0,,128,165,final model
+Defect__20261127_161121,defect,26.735,28.442,OK,0,,111,148,final model
+Defect__20261127_161133,defect,26.088,28.442,OK,0,,75,112,final model

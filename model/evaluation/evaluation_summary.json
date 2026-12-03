@@ -1,0 +1,17 @@
+{
+  "model": "radial_padim_v5",
+  "threshold": 28.4415,
+  "good_heldout": {
+    "n": 19,
+    "flagged": 0,
+    "min": 13.723,
+    "max": 25.856
+  },
+  "defect": {
+    "n": 11,
+    "caught": 3,
+    "min": 20.903,
+    "max": 35.456
+  },
+  "auroc": 0.937799043062201
+}
